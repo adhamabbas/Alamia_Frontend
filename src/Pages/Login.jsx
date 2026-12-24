@@ -40,6 +40,9 @@ const Login = () => {
         role: response.data.role,
       });
       navigate("/");
+    } else if (!response.response || response.response.status >= 500 || response.response.status === 429) {
+      // The server is unreachable or failing, so the credentials were never checked
+      toast.error("الخادم غير متاح حاليا، برجاء المحاولة لاحقا");
     } else {
       toast.error("خطأ في البريد الالكتروني او كلمة المرور");
     }
