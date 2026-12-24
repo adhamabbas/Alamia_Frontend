@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useAppContext } from "../Context/AppContext";
 import { Link, useLocation } from "react-router-dom";
-import { getData } from "../Services/apiCalls";
+import { baseURL, getData } from "../Services/apiCalls";
 
 import Loading from "../Components/Loading";
 import StockNavigation from "../Components/StockNavigation";
@@ -104,7 +104,7 @@ const OutgoingStockReport = () => {
               </div>
             </div>
           ))}
-          <a href="https://alalamya.onrender.com/api/v1/sells/export/excel" target="_blank" className="bg-navyColor hover:bg-[#234863] duration-200 text-white py-2 px-8 rounded-xl">
+          <a href={`${baseURL}sells/export/excel`} target="_blank" className="bg-navyColor hover:bg-[#234863] duration-200 text-white py-2 px-8 rounded-xl">
             طباعة
           </a>
         </div>
